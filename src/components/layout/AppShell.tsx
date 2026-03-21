@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { clearAuth } from '../../utils/storage';
 
 const NAV_ITEMS = [
   { to: '/activities', emoji: '🏃', label: 'Activities' },
@@ -8,6 +9,13 @@ const NAV_ITEMS = [
 ];
 
 export function AppShell() {
+  const navigate = useNavigate();
+
+  function signOut() {
+    clearAuth();
+    navigate('/login', { replace: true });
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <header className="app-header">
@@ -16,6 +24,15 @@ export function AppShell() {
             AgeLink <span>AI</span>
           </span>
         </NavLink>
+        <button
+          onClick={signOut}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            color: 'var(--text-muted)', fontSize: '0.8rem', padding: '0.25rem 0.5rem',
+          }}
+        >
+          Sign out
+        </button>
       </header>
 
       <main style={{ flex: 1 }}>

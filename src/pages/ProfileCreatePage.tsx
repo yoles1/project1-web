@@ -3,12 +3,10 @@ import { useMutation } from '@tanstack/react-query';
 import { createProfile } from '../api/client';
 import { ProfileForm } from '../components/profile/ProfileForm';
 import type { ProfileFormValues } from '../components/profile/ProfileForm';
-import { useCurrentUser } from '../hooks/useCurrentUser';
 import { ErrorMessage } from '../components/ui/ErrorMessage';
 
 export function ProfileCreatePage() {
   const navigate = useNavigate();
-  const { setUserId } = useCurrentUser();
 
   const mutation = useMutation({
     mutationFn: (values: ProfileFormValues) =>
@@ -25,8 +23,7 @@ export function ProfileCreatePage() {
         bio: values.bio || undefined,
         lookingFor: values.lookingFor || undefined,
       }),
-    onSuccess: (profile) => {
-      setUserId(profile.userId);
+    onSuccess: () => {
       navigate('/matches');
     },
   });

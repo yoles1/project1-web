@@ -1,15 +1,25 @@
-import axios from 'axios';
+import axios, { type AxiosInstance } from 'axios';
 import type {
   UserProfile, CreateProfileRequest, UpdateProfileRequest,
   MatchResult, MatchRequest, FeedbackRequest,
   Activity, GenerateActivitiesRequest,
   NlQueryRequest,
 } from './types';
+import { getAuthToken } from '../utils/storage';
 
-const profileHttp  = axios.create({ baseURL: import.meta.env.VITE_PROFILE_API });
-const matchingHttp = axios.create({ baseURL: import.meta.env.VITE_MATCHING_API });
-const activityHttp = axios.create({ baseURL: import.meta.env.VITE_ACTIVITY_API });
-const queryHttp    = axios.create({ baseURL: import.meta.env.VITE_QUERY_API });
+function withAuth(instance: AxiosInstance): AxiosInstance {
+  instance.interceptors.request.use(config => {
+    const token = getAuthToken();
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+    return config;
+  });
+  return instance;
+}
+
+const profileHttp  = withAuth(axios.create({ baseURL: import.meta.env.VITE_PROFILE_API }));
+const matchingHttp = withAuth(axios.create({ baseURL: import.meta.env.VITE_MATCHING_API }));
+const activityHttp = withAuth(axios.create({ baseURL: import.meta.env.VITE_ACTIVITY_API }));
+const queryHttp    = withAuth(axios.create({ baseURL: import.meta.env.VITE_QUERY_API }));
 
 // ── Profiles ──────────────────────────────────────────────────────────────────
 
