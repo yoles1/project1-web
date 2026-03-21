@@ -73,10 +73,13 @@ export function ApplyCreatorPage() {
                 placeholder="What kind of events do you plan to organise? Where? For whom? What's your experience?"
                 style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid var(--border)', background: 'var(--bg-card)', color: 'var(--text)', fontSize: '1rem', resize: 'vertical' }}
               />
+              <div style={{ fontSize: '0.8rem', color: description.trim().length < 20 ? '#e53e3e' : 'var(--text-muted)', marginTop: '0.25rem', textAlign: 'right' }}>
+                {description.trim().length}/500{description.trim().length < 20 ? ' — min 20 characters' : ''}
+              </div>
             </div>
             <button
               onClick={() => mutation.mutate()}
-              disabled={!description.trim() || mutation.isPending}
+              disabled={description.trim().length < 20 || mutation.isPending}
               style={{ width: '100%', padding: '0.875rem', borderRadius: '8px', background: 'var(--primary)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '1rem', cursor: 'pointer' }}
             >
               {mutation.isPending ? 'Submitting…' : 'Submit Application →'}

@@ -38,7 +38,7 @@ export function EventApplicantsPage() {
       <h1 className="page-title">Applicants</h1>
       {isLoading && <LoadingSpinner />}
       {isError && <ErrorMessage message="Could not load applicants." />}
-      {rsvps && rsvps.length === 0 && <EmptyState title="No applicants yet" message="Share your event to get applications." />}
+      {rsvps && rsvps.length === 0 && <EmptyState emoji="👥" title="No applicants yet" message="Share your event to get applications." />}
       {rsvps && rsvps.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {rsvps.map(rsvp => (

@@ -129,7 +129,7 @@ export function BrowsePage() {
       {isError && <ErrorMessage message="Could not load events. Please try again." />}
 
       {data && data.events.length === 0 && (
-        <EmptyState title="No events found" message="Try expanding your distance or adjusting your filters." />
+        <EmptyState emoji="🗓" title="No events found" message="Try expanding your distance or adjusting your filters." />
       )}
 
       {data && data.events.length > 0 && (

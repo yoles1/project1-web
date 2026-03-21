@@ -31,7 +31,7 @@ export function MyEventsPage() {
       </div>
       {isLoading && <LoadingSpinner />}
       {isError && <ErrorMessage message="Could not load your events." />}
-      {data && data.events.length === 0 && <EmptyState title="No events yet" message="Create your first event to get started." />}
+      {data && data.events.length === 0 && <EmptyState emoji="🗓" title="No events yet" message="Create your first event to get started." />}
       {data && data.events.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {data.events.map(event => (

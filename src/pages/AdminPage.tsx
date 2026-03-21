@@ -36,7 +36,7 @@ export function AdminPage() {
 
       {isLoading && <LoadingSpinner />}
       {isError && <ErrorMessage message="Could not load applications." />}
-      {pending && pending.length === 0 && <EmptyState title="No pending applications" message="All caught up!" />}
+      {pending && pending.length === 0 && <EmptyState emoji="✅" title="No pending applications" message="All caught up!" />}
 
       {pending && pending.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
