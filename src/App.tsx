@@ -1,13 +1,14 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { LoginPage } from './pages/LoginPage';
-import { HomePage } from './pages/HomePage';
-import { ProfileCreatePage } from './pages/ProfileCreatePage';
-import { ProfileEditPage } from './pages/ProfileEditPage';
-import { MatchesPage } from './pages/MatchesPage';
-import { MatchDetailPage } from './pages/MatchDetailPage';
-import { ActivitiesPage } from './pages/ActivitiesPage';
-import { SearchPage } from './pages/SearchPage';
+import { UserSetupPage } from './pages/UserSetupPage';
+import { BrowsePage } from './pages/BrowsePage';
+import { EventDetailPage } from './pages/EventDetailPage';
+import { CreateEventPage } from './pages/CreateEventPage';
+import { MyEventsPage } from './pages/MyEventsPage';
+import { EventApplicantsPage } from './pages/EventApplicantsPage';
+import { ApplyCreatorPage } from './pages/ApplyCreatorPage';
+import { AdminPage } from './pages/AdminPage';
 import { isTokenValid } from './utils/storage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -21,14 +22,15 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/setup" element={<UserSetupPage />} />
       <Route element={<AppShell />}>
-        <Route path="/" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
-        <Route path="/profile/new" element={<ProtectedRoute><ProfileCreatePage /></ProtectedRoute>} />
-        <Route path="/profile/edit" element={<ProtectedRoute><ProfileEditPage /></ProtectedRoute>} />
-        <Route path="/matches" element={<ProtectedRoute><MatchesPage /></ProtectedRoute>} />
-        <Route path="/matches/:matchId" element={<ProtectedRoute><MatchDetailPage /></ProtectedRoute>} />
-        <Route path="/activities" element={<ProtectedRoute><ActivitiesPage /></ProtectedRoute>} />
-        <Route path="/search" element={<ProtectedRoute><SearchPage /></ProtectedRoute>} />
+        <Route path="/" element={<ProtectedRoute><BrowsePage /></ProtectedRoute>} />
+        <Route path="/events/:eventId" element={<ProtectedRoute><EventDetailPage /></ProtectedRoute>} />
+        <Route path="/events/create" element={<ProtectedRoute><CreateEventPage /></ProtectedRoute>} />
+        <Route path="/my-events" element={<ProtectedRoute><MyEventsPage /></ProtectedRoute>} />
+        <Route path="/events/:eventId/applicants" element={<ProtectedRoute><EventApplicantsPage /></ProtectedRoute>} />
+        <Route path="/apply-creator" element={<ProtectedRoute><ApplyCreatorPage /></ProtectedRoute>} />
+        <Route path="/admin" element={<ProtectedRoute><AdminPage /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

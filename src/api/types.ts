@@ -1,130 +1,106 @@
-// ── Profiles ──────────────────────────────────────────────────────────────────
-
-export interface UserProfile {
+// ── Users ─────────────────────────────────────────────────────────────────────
+export interface GilioUser {
   userId: string;
-  displayName: string;
-  age: number;
-  gender: string;
-  region: string;
-  city: string;
-  lat: number;
-  lng: number;
-  interests: string[];
-  activityLevel: 'low' | 'medium' | 'high';
-  bio?: string;
-  lookingFor?: string;
-  isActive: boolean;
-  isVerified: boolean;
-  verificationStatus: 'unverified' | 'pending' | 'verified' | 'rejected';
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface CreateProfileRequest {
-  displayName: string;
-  age: number;
-  gender?: string;
-  region: string;
-  city: string;
-  lat: number;
-  lng: number;
-  interests: string[];
-  activityLevel?: 'low' | 'medium' | 'high';
-  bio?: string;
-  lookingFor?: string;
-}
-
-export interface UpdateProfileRequest {
-  displayName?: string;
-  region?: string;
-  city?: string;
-  lat?: number;
-  lng?: number;
-  interests?: string[];
-  activityLevel?: 'low' | 'medium' | 'high';
-  bio?: string;
-  lookingFor?: string;
-  isActive?: boolean;
-}
-
-// ── Matching ──────────────────────────────────────────────────────────────────
-
-export interface ScoredMatch {
-  userId: string;
-  displayName: string;
-  age: number;
-  region: string;
-  activityLevel: string;
-  distanceKm: number;
-  compatibilityScore: number;
-  headline: string;
-  sharedThemes: string[];
-  activitySuggestion: string;
-  conversationStarters: string[];
-  lifeStageNote: string;
-  confidence: number;
-}
-
-export interface MatchResult {
-  matchId: string;
-  seekerId: string;
-  ageMin: number;
-  ageMax: number;
-  maxDistanceKm: number;
-  results: ScoredMatch[];
-  resultCount: number;
-  pipelineMs: number;
+  name: string;
+  email: string;
+  photo?: string;
+  age?: number;
+  phone?: string;
+  role: 'user' | 'creator' | 'admin';
+  creatorStatus?: 'pending' | 'approved' | 'rejected';
   createdAt: string;
 }
 
-export interface MatchRequest {
-  seekerId: string;
-  ageMin?: number;
-  ageMax?: number;
-  maxDistanceKm?: number;
-  topN?: number;
-  skipCache?: boolean;
+export interface UpdateMeRequest {
+  age?: number;
+  phone?: string;
 }
 
-export interface FeedbackRequest {
-  matchId: string;
-  ratedUserId: string;
-  rating: number;
-  connected?: boolean;
-  feedbackText?: string;
+export interface ApplyCreatorRequest {
+  description: string;
 }
 
-// ── Activities ────────────────────────────────────────────────────────────────
-
-export interface Activity {
-  activityId: string;
+// ── Events ────────────────────────────────────────────────────────────────────
+export interface GilioEvent {
+  eventId: string;
   title: string;
   description: string;
-  category: 'outdoor' | 'cultural' | 'intellectual' | 'social' | 'fitness' | 'culinary' | 'arts';
-  ageGroup: string;
-  activityLevel: 'low' | 'medium' | 'high';
-  location: string;
+  date: string;          // ISO 8601
+  address: string;
+  lat: number;
+  lng: number;
   region: string;
-  estimatedDurationHours: number;
-  costIls: string;
-  bestFor: 'solo' | 'pair' | 'group';
-  accessibility?: string;
-  tags: string[];
-  generatedAt: string;
+  ageMin: number;
+  ageMax: number;
+  isSinglesEvent: boolean;
+  isPrivate: boolean;
+  maxParticipants: number;  // 0 = unlimited
+  rsvpCount: number;
+  contactInfo?: string;     // only present when caller is entitled to see it
+  creatorId: string;
+  creatorName: string;
+  status: 'active' | 'cancelled' | 'full';
+  createdAt: string;
+  distanceKm?: number;      // computed client-side
 }
 
-export interface GenerateActivitiesRequest {
-  age: number;
+export interface CreateEventRequest {
+  title: string;
+  description: string;
+  date: string;
+  address: string;
+  lat: number;
+  lng: number;
   region: string;
-  interests: string[];
-  activityLevel?: 'low' | 'medium' | 'high';
-  count?: number;
-  userId?: string;
+  ageMin: number;
+  ageMax: number;
+  isSinglesEvent: boolean;
+  isPrivate: boolean;
+  maxParticipants: number;
+  contactInfo: string;
 }
 
-// ── Query ─────────────────────────────────────────────────────────────────────
+export interface UpdateEventRequest {
+  title?: string;
+  description?: string;
+  date?: string;
+  address?: string;
+  lat?: number;
+  lng?: number;
+  ageMin?: number;
+  ageMax?: number;
+  isSinglesEvent?: boolean;
+  maxParticipants?: number;
+  contactInfo?: string;
+}
 
-export interface NlQueryRequest {
-  text: string;
-  userId?: string;
+export interface BrowseEventsParams {
+  lat?: number;
+  lng?: number;
+  distanceKm?: number;
+  ageMin?: number;
+  ageMax?: number;
+  isSinglesEvent?: boolean;
+  region?: string;
+  limit?: number;
+}
+
+// ── RSVPs ─────────────────────────────────────────────────────────────────────
+export interface GilioRsvp {
+  rsvpId: string;
+  eventId: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  userPhoto?: string;
+  userAge?: number;
+  userPhone?: string;
+  status: 'pending' | 'approved' | 'rejected' | 'confirmed';
+  createdAt: string;
+}
+
+export interface CreateRsvpRequest {
+  eventId: string;
+  userPhone?: string;
+  userAge?: number;
 }
