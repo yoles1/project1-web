@@ -4,7 +4,7 @@ import { useGilioUser } from '../../hooks/useGilioUser';
 
 export function AppShell() {
   const navigate = useNavigate();
-  const { isLoggedIn, isCreator, isAdmin } = useGilioUser();
+  const { isLoggedIn, isAdmin } = useGilioUser();
 
   function signOut() {
     clearAuth();
@@ -41,14 +41,7 @@ export function AppShell() {
           <span>Browse</span>
         </NavLink>
 
-        {isLoggedIn && !isCreator && (
-          <NavLink to="/apply-creator" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
-            <span className="nav-emoji">✍️</span>
-            <span>Become Creator</span>
-          </NavLink>
-        )}
-
-        {isCreator && (
+        {isAdmin && (
           <NavLink to="/my-events" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <span className="nav-emoji">📋</span>
             <span>My Events</span>
