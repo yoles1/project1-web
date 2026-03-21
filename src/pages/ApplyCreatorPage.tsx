@@ -61,7 +61,15 @@ export function ApplyCreatorPage() {
           </div>
         ) : (
           <>
-            {mutation.isError && <div style={{ marginBottom: '1rem' }}><ErrorMessage message="Something went wrong. Please try again." /></div>}
+            {mutation.isError && (
+              <div style={{ marginBottom: '1rem' }}>
+                <ErrorMessage message={
+                  (mutation.error as any)?.response?.data?.errors
+                    ? Object.values((mutation.error as any).response.data.errors).flat().join(' ')
+                    : (mutation.error as any)?.response?.data?.title ?? 'Something went wrong. Please try again.'
+                } />
+              </div>
+            )}
             <div style={{ marginBottom: '1.25rem' }}>
               <label style={{ display: 'block', marginBottom: '0.3rem', fontWeight: 500 }}>
                 Tell us about your events *
